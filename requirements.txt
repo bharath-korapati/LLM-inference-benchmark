@@ -1,0 +1,8 @@
+torch>=2.4
+numpy
+fastapi
+uvicorn
+safetensors
+transformers
+huggingface_hub
+pytest
