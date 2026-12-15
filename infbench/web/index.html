@@ -42,7 +42,7 @@ textarea{width:100%;min-height:76px;border:1px solid var(--ink);border-radius:6p
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{flex:1 1 110px}.row select{width:100%}
 #race{display:grid;grid-template-rows:1fr 1fr;padding-right:max(4vw,16px,calc((100vw - 1240px)/2))}
 .lane{padding:24px 0 24px clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:10px}.lane+.lane{border-top:1px solid var(--line)}
-.lane header{all:unset;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+.lane header{all:unset;background:var(--mint);color:var(--mintink);padding:10px 14px;border-radius:6px 6px 0 0;margin-bottom:-10px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
 .out{white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.5 "Times New Roman",Times,"Liberation Serif",serif;height:236px;overflow:auto}
 .out b{font-weight:400;background:var(--hit)}.out s{color:var(--mut);text-decoration-thickness:2px}
 .key b{font-weight:400;background:var(--hit);padding:1px 5px}.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink)}
@@ -62,24 +62,28 @@ But soft, what light</textarea></label>
 <div class="row"><button class="go" id="go">Run both</button></div>
 <p id="err" role="alert" hidden></p><p class="sm" id="mode"></p></div>
 <div id="race">
-<div class="lane"><header><h3>Plain decoding</h3><span class="sm mut" id="m0"></span></header><div class="prog"><i id="p0"></i></div><div class="out" id="o0" tabindex="0" aria-label="Plain output"></div></div>
-<div class="lane"><header><h3>Speculative decoding</h3><span class="sm mut" id="m1"></span></header><div class="prog"><i id="p1"></i></div><div class="out" id="o1" tabindex="0" aria-label="Speculative output"></div>
+<div class="lane"><header><h3>Plain decoding</h3><span class="sm" id="m0"></span></header><div class="prog"><i id="p0"></i></div><div class="out" id="o0" tabindex="0" aria-label="Plain output"></div></div>
+<div class="lane"><header><h3>Speculative decoding</h3><span class="sm" id="m1"></span></header><div class="prog"><i id="p1"></i></div><div class="out" id="o1" tabindex="0" aria-label="Speculative output"></div>
 <p class="sm key"><b>Drafted and accepted</b> &nbsp; written by the target &nbsp; <s style="color:var(--mut)">rejected draft</s></p></div></div></section>
 
 <style>
-.head{display:grid;gap:12px;margin-bottom:32px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px}
-figure{margin:0;display:grid;gap:10px;align-content:start}svg{display:block;width:100%;height:260px;overflow:visible}svg text{font:15px "Times New Roman",Times,"Liberation Serif",serif;fill:var(--mut)}svg .v{fill:var(--ink);font-weight:600}
+.sec .head{background:var(--h);color:#fff;padding:clamp(30px,4vw,52px) max(4vw,16px)}.sec .head .in{display:grid;gap:12px}
+.sec .body{background:light-dark(color-mix(in srgb,var(--h) 13%,#fff),color-mix(in srgb,var(--h) 24%,#101211));padding:clamp(24px,3vw,40px) max(4vw,16px) clamp(32px,4vw,56px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}.two.q{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+figure,.sec details{background:var(--bg);border-radius:10px;padding:0 20px 20px;overflow:hidden}figure{margin:0;display:grid;gap:14px;align-content:start}
+figure h3{margin:0 -20px;padding:12px 20px;background:light-dark(color-mix(in srgb,var(--h) 24%,#fff),color-mix(in srgb,var(--h) 62%,#101211))}
+svg{display:block;width:100%;height:260px;overflow:visible}svg text{font:15px "Times New Roman",Times,"Liberation Serif",serif;fill:var(--mut)}svg .v{fill:var(--ink);font-weight:600}
 .leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px}.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
 .bars{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:10px 12px}.bar{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:16px}.bar>div{display:flex;align-items:center;gap:8px}
 .bar i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0;background:var(--c,var(--s1))}.bar b{font-weight:600;white-space:nowrap}
-details{margin-top:28px}summary{cursor:pointer;font-weight:600;padding:10px 0}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+details{margin-top:24px}.sec details{padding-block:6px}summary{cursor:pointer;font-weight:600;padding:10px 0}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:0}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 12px;font-size:16px;max-width:260px;white-space:pre-line}
 .seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font-weight:500}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <main id="main"></main>
 <div id="tip" hidden></div>
-<footer class="band"><div class="in" id="foot"></div></footer>
+<footer class="band" style="background:#16211b;color:#fff"><div class="in" id="foot"></div></footer>
 <script>window.STATIC_RESULTS=/*DATA*/null/*END*/;</script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -105,7 +109,8 @@ function drawLine(el,o){const W=el.clientWidth,H=260,l=52,r=14,t=18,b=44;if(!W)r
  el.innerHTML=h}
 const line=(id,o)=>(lineSpecs[id]=o,`<svg id="${id}" role="img" aria-label="${esc(o.label)}"></svg>`);
 const table=(head,rows)=>`<details><summary>Show the numbers</summary><div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
-const sec=(id,h,p,body)=>`<section class="band" id="${id}"><div class="in"><div class="head"><h2>${h}</h2><p class="mut">${p}</p></div>${body}</div></section>`;
+const HUE={speculative:'#1d4ed8','kv-cache':'#6d28d9',batching:'#b0440c',latency:'#a3195b',weights:'#0f6f67',bandwidth:'#1f4468'};
+const sec=(id,h,p,body)=>`<section class="sec" id="${id}" style="--h:${HUE[id]}"><div class="head"><div class="in"><h2>${h}</h2><p>${p}</p></div></div><div class="body"><div class="in">${body}</div></div></section>`;
 const fig=(t,b,n='')=>`<figure><h3>${t}</h3>${b}${n?`<p class="sm mut">${n}</p>`:''}</figure>`;
 
 /* sections: every headline is worked out from the loaded results */
@@ -132,8 +137,8 @@ function batch(){const d=R.batching;if(!d)return '';const ls=[...new Set(d.runs.
  return sec('batching',h,`Static batching holds all ${d.slots} slots until the longest request is done. Continuous batching refills a slot as soon as it is free. Both run the same requests; 100% load is this machine's measured capacity of ${f(d.capacity_rps,1)} requests/s.`,
  `<div class="seg" role="group" aria-label="Offered load">${ls.map(l=>`<button data-load="${l}" aria-pressed="${l===load}">${pc(l)} load</button>`).join('')}</div>
  <style>.gan{position:relative;height:calc(var(--n)*16px);border-left:1px solid var(--mut)}.gan i{position:absolute;height:13px;background:var(--c);border-radius:3px;border-right:2px solid var(--bg)}</style>
- <div style="display:grid;gap:22px;margin:28px 0 40px"><figure style="--c:${C[1]}"><h3>Static: which slot is serving a request, over time</h3>${gantt(s,end,d.slots)}</figure><figure style="--c:${C[0]}"><h3>Continuous: the same ${s.timeline.length} requests</h3>${gantt(c,end,d.slots)}</figure><p class="sm mut">Both span ${f(end,1)} s. One row per slot; gaps are idle or wasted slots.</p></div>
- <div class="two">${pair('P95 time to first token','ttft_p95_ms',v=>f(v)+' ms')}${pair('P95 total latency','e2e_p95_ms',v=>f(v)+' ms')}${pair('Throughput','tps',v=>f(v)+' tok/s')}${pair('Slots doing useful work','busy_slots',v=>pc(v))}</div>`+
+ <div style="display:grid;gap:24px;margin:24px 0"><figure style="--c:${C[1]}"><h3>Static: which slot is serving a request, over time</h3>${gantt(s,end,d.slots)}</figure><figure style="--c:${C[0]}"><h3>Continuous: the same ${s.timeline.length} requests</h3>${gantt(c,end,d.slots)}</figure><p class="sm">Both span ${f(end,1)} s. One row per slot; gaps are idle or wasted slots.</p></div>
+ <div class="two q">${pair('P95 time to first token','ttft_p95_ms',v=>f(v)+' ms')}${pair('P95 total latency','e2e_p95_ms',v=>f(v)+' ms')}${pair('Throughput','tps',v=>f(v)+' tok/s')}${pair('Slots doing useful work','busy_slots',v=>pc(v))}</div>`+
  table(['Load, policy','Requests','Tokens/s','TTFT P50','TTFT P95','Total P50','Total P95','Useful slots'],d.runs.map(r=>[pc(r.load)+' '+r.policy,r.requests,f(r.tps),f(r.ttft_p50_ms)+' ms',f(r.ttft_p95_ms)+' ms',f(r.e2e_p50_ms)+' ms',f(r.e2e_p95_ms)+' ms',pc(r.busy_slots)])))}
 function grid(){const d=R.grid;if(!d)return '';const bs=[...new Set(d.map(r=>r.batch))],cs=[...new Set(d.map(r=>r.context))],price=+$('usd').value||0,cost=r=>price/3600/r.tps*1e6;
  const M={tps:['Tokens/s',r=>r.tps,v=>f(v)+' tok/s'],ttft:['Time to first token',r=>r.ttft_ms,v=>sig(v)+' ms'],p50:['Token latency P50',r=>r.tok_p50_ms,v=>sig(v)+' ms'],p95:['Token latency P95',r=>r.tok_p95_ms,v=>sig(v)+' ms'],cost:['Cost per 1M tokens',cost,usd]};
@@ -148,10 +153,10 @@ function weights(){const d=R.weights;if(!d)return '';const b=d[0],ms=['rtn','gpt
  table(['Weights','Packed size','Held-out loss','Change','Top-1 match'],d.map(r=>[r.method==='none'?'Original, stored as FP16':nm[r.method]+' '+r.bits+'-bit',mb(r.packed_bytes),f(r.val_loss,4),(r.val_loss<b.val_loss?'−':'+')+f(Math.abs(r.val_loss-b.val_loss),4),pc(r.top1_agreement,2)])))}
 function prof(){const d=R.profile;if(!d)return '';const t=d.points[0],s=t.share_of_bandwidth,o=d.ops;
  return sec('bandwidth',s>.6?`Decoding is close to the memory-bandwidth limit, at ${pc(s)} of it`:`Decoding reaches ${pc(s)} of the memory-bandwidth limit, so bandwidth alone does not explain the time`,`Each decode step has to read every weight plus the KV cache. The limit is the time to read that many bytes at the bandwidth measured for an array of the same size (${f(t.read_bandwidth_bytes_s/1e9,1)} GB/s for the target).`,
- `<div class="two">${d.points.map(p=>fig(`${p.model==='target'?'Target':'Draft'} model, one decode step`,bars([{n:'Bandwidth limit',v:p.bandwidth_floor_ms,c:C[1]},{n:'Measured',v:p.step_ms,c:C[0]}],v=>f(v,2)+' ms'),`Reads ${mb(p.bytes_per_step)} per step.`)).join('')}
+ `<div class="two q">${d.points.map(p=>fig(`${p.model==='target'?'Target':'Draft'} model, one decode step`,bars([{n:'Bandwidth limit',v:p.bandwidth_floor_ms,c:C[1]},{n:'Measured',v:p.step_ms,c:C[0]}],v=>f(v,2)+' ms'),`Reads ${mb(p.bytes_per_step)} per step.`)).join('')}
  ${Object.entries(o).map(([k,r])=>fig(`Time by operator, ${k.toUpperCase()} cache`,bars(r.map(x=>({n:x.op.replace('aten::','').replace(/^_scaled_dot_product.*/,'attention'),v:x.share})),v=>pc(v)))).join('')}</div>`)}
 function render(){Object.keys(lineSpecs).forEach(k=>delete lineSpecs[k]);$('main').innerHTML=spec()+kv()+batch()+grid()+weights()+prof();for(const k in lineSpecs)drawLine($(k),lineSpecs[k]);
- const e=R.env;$('foot').innerHTML=`<h3>What was measured</h3><p class="mut" style="margin-top:8px">${esc(e.hardware)}, ${esc(e.device)}, PyTorch ${esc(e.torch)}, ${esc(e.date)}${e.quick?', quick mode with small samples':''}. Target: ${esc(e.target.name)}, ${f(e.target.params/1e6,2)}M parameters.${e.draft?` Draft: ${esc(e.draft.name)}, ${f(e.draft.params/1e6,2)}M parameters.`:''}${e.device==='cpu'?' These are CPU results from a small character-level model. They show how each technique behaves and do not predict GPU speeds.':''}</p>`}
+ const e=R.env;$('foot').innerHTML=`<h3>What was measured</h3><p style="margin-top:8px">${esc(e.hardware)}, ${esc(e.device)}, PyTorch ${esc(e.torch)}, ${esc(e.date)}${e.quick?', quick mode with small samples':''}. Target: ${esc(e.target.name)}, ${f(e.target.params/1e6,2)}M parameters.${e.draft?` Draft: ${esc(e.draft.name)}, ${f(e.draft.params/1e6,2)}M parameters.`:''}${e.device==='cpu'?' These are CPU results from a small character-level model. They show how each technique behaves and do not predict GPU speeds.':''}</p>`}
 const ro=new ResizeObserver(()=>{for(const k in lineSpecs)if($(k))drawLine($(k),lineSpecs[k])});ro.observe($('main'));
 
 /* tooltip */
