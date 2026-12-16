@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/bharath-korapati/LLM-inference-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/bharath-korapati/LLM-inference-benchmark/actions/workflows/tests.yml)
 
+**[See the demo with recorded results](https://bharath-korapati.github.io/LLM-inference-benchmark/)**
+
 A PyTorch inference engine, benchmark harness and web dashboard for four optimizations: speculative decoding, KV-cache quantization (FP8, INT8, INT4), continuous batching, and weight quantization (GPTQ, AWQ-style).
 
 ![Dashboard](docs/dashboard.png)
